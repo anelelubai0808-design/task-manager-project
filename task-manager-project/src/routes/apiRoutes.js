@@ -1,0 +1,17 @@
+import { Router } from 'express';
+import { requireAuth } from '../middleware/auth.js';
+import { listProjects, getProject, createProject, updateProject, deleteProject } from '../controllers/projectController.js';
+import { listTasks, getTask, createTask, updateTask, deleteTask } from '../controllers/taskController.js';
+const router = Router();
+router.use(requireAuth);
+router.get('/projects', listProjects);
+router.post('/projects', createProject);
+router.get('/projects/:id', getProject);
+router.patch('/projects/:id', updateProject);
+router.delete('/projects/:id', deleteProject);
+router.get('/tasks', listTasks);
+router.post('/tasks', createTask);
+router.get('/tasks/:id', getTask);
+router.patch('/tasks/:id', updateTask);
+router.delete('/tasks/:id', deleteTask);
+export default router;
